@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Админ | E-Learning</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@700&display=swap"
+    rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.4.21/mammoth.browser.min.js"></script>
+  <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+  <script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <div class="s-logo"><i data-lucide="shield-check"></i></div>
+      <h2>Админ</h2>
+    </div>
+    <div
+      style="padding: 0 28px 20px; font-size: 0.8rem; color: #94A3B8; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;"
+      id="s-user-name">Админ</div>
+    <nav class="s-nav">
+      <button class="nav-btn active" onclick="go('home',this)"><i data-lucide="layout-dashboard"></i>Басты бет</button>
+      <button class="nav-btn" onclick="go('users',this)"><i data-lucide="users"></i>Қолданушылар</button>
+      <button class="nav-btn" onclick="go('lectures',this)"><i data-lucide="book-open"></i>Лекциялар</button>
+      <button class="nav-btn" onclick="go('practicals',this)"><i data-lucide="flask-conical"></i>Практика</button>
+      <button class="nav-btn" onclick="go('homeworks',this)"><i data-lucide="file-check"></i>Үй жұмыстары</button>
+      <button class="nav-btn" onclick="go('tests',this)"><i data-lucide="clipboard-list"></i>Тесттер</button>
+      <button class="nav-btn" onclick="go('exams',this)"><i data-lucide="award"></i>Қорытынды емтихан</button>
+      <button class="nav-btn" onclick="go('stats',this)"><i data-lucide="bar-chart-3"></i>Статистика</button>
+      <button class="nav-btn" onclick="go('settings',this)"><i data-lucide="user"></i>Профиль</button>
+
+      <button class="nav-btn logout-btn" onclick="doLogout()"><i data-lucide="log-out"></i>Шығу</button>
+    </nav>
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="tb-left">
+        <button class="burger" style="display:none" onclick="toggleSidebar()"><i data-lucide="menu"></i></button>
+        <h1 id="page-title">Басты бет</h1>
+      </div>
+      <div class="tb-right">
+        <span class="tb-user" id="tb-user-name">Админ</span>
+        <div class="avatar" id="avatar-letter">A</div>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- HOME -->
+      <section id="sec-home">
+        <div class="stats">
+          <div class="stat-card">
+            <div class="st-icon lec"><i data-lucide="users"></i></div>
+            <div class="st-val" id="st-users">0</div>
+            <div class="st-lbl">Қолданушылар</div>
+          </div>
+          <div class="stat-card">
+            <div class="st-icon prac"><i data-lucide="book-open"></i></div>
+            <div class="st-val" id="st-lec">0</div>
+            <div class="st-lbl">Лекциялар</div>
+          </div>
+          <div class="stat-card">
+            <div class="st-icon test"><i data-lucide="flask-conical"></i></div>
+            <div class="st-val" id="st-prac">0</div>
+            <div class="st-lbl">Практика</div>
+          </div>
+          <div class="stat-card">
+            <div class="st-icon res"><i data-lucide="check-circle"></i></div>
+            <div class="st-val" id="st-test-res">0</div>
+            <div class="st-lbl">Тапсырылған Тест</div>
+          </div>
+        </div>
+
+        <div class="content-grid">
+          <div class="card" style="padding: 20px; display: flex; flex-direction: column;">
+            <h3 style="margin-bottom: 20px; color: #1e293b;">Белсенділік аналитикасы</h3>
+            <div style="position: relative; flex-grow: 1; min-height: 250px; height: 100%;">
+              <canvas id="activityChart"></canvas>
+            </div>
+          </div>
+          <div class="card"
+            style="background: linear-gradient(135deg, #7E22CE, #581c87); color: white; padding: 25px; display:flex; flex-direction:column; justify-content:center;">
+            <h3 style="color: white; margin-bottom: 15px; display:flex; align-items:center; gap:8px;"><i
+                data-lucide="bell-ring"></i> Хабарламалар</h3>
+            <p style="font-size:0.95rem; margin-bottom:20px; opacity:0.9;">Барлық студенттердің кабинетіне бірдей
+              хабарлама жіберіңіз.</p>
+            <textarea id="global-msg" rows="4"
+              style="width:100%; border-radius:8px; padding:12px; border:none; margin-bottom:15px; resize:none; color:#1e293b; font-family:'Inter';"
+              placeholder="Мысалы: Ертең сағат 10:00-де жаңа тест ашылады!"></textarea>
+            <button class="btn-primary" onclick="sendGlobalNotification()"
+              style="background:white; color:#581c87; width:100%; font-weight:700;">Жіберу</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- USERS -->
+      <section id="sec-users" class="hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px">
+
+          <button class="btn-primary" onclick="document.getElementById('modal-user-add').classList.add('show')">
+            <i data-lucide="user-plus"></i> Қолданушы қосу
+          </button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Аты-жөні</th>
+                <th>Email</th>
+                <th>Телефон</th>
+                <th>Рөлі</th>
+                <th>Әрекет</th>
+              </tr>
+            </thead>
+            <tbody id="users-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- LECTURES -->
+      <section id="sec-lectures" class="hidden">
+        <button class="btn-primary" onclick="openLecModal()" style="margin-bottom:12px"><i data-lucide="plus"></i> Жаңа
+          лекция</button>
+        <div id="lec-list" class="grid"></div>
+      </section>
+
+      <!-- PRACTICALS -->
+      <section id="sec-practicals" class="hidden">
+        <button class="btn-primary" onclick="openPracModal()" style="margin-bottom:12px"><i data-lucide="plus"></i> Жаңа
+          практика</button>
+        <div id="prac-list" class="grid"></div>
+      </section>
+
+      <!-- TESTS -->
+      <section id="sec-tests" class="hidden">
+        <div id="test-main-view">
+          <div style="display:flex; gap:12px; margin-bottom:12px">
+            <button class="btn-primary" onclick="openTestModal()"><i data-lucide="plus"></i> Жаңа тест</button>
+          </div>
+          <div id="test-list" class="content-grid"></div>
+        </div>
+
+      </section>
+
+      <!-- EXAMS -->
+      <section id="sec-exams" class="hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px">
+          <button class="btn-primary" onclick="openExamModal()"><i data-lucide="plus"></i> Жаңа емтихан</button>
+        </div>
+        <div id="exam-list" class="content-grid"></div>
+      </section>
+
+      <!-- HOMEWORKS -->
+      <section id="sec-homeworks" class="hidden">
+        <div class="content-card" style="padding:0; overflow:hidden">
+          <table class="user-table">
+            <thead>
+              <tr>
+                <th>Студент</th>
+                <th>Тапсырма</th>
+                <th>Жауап (Файл)</th>
+                <th>Күні</th>
+                <th>Статус</th>
+                <th>Әрекет</th>
+              </tr>
+            </thead>
+            <tbody id="hw-list"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- STATISTICS -->
+      <section id="sec-stats" class="hidden">
+        <div style="display:flex; justify-content:end; align-items:center; margin-bottom:12px;">
+          <button class="btn-primary" onclick="exportToExcel()"
+            style="background:linear-gradient(135deg, #10b981, #059669); border:none; box-shadow:0 4px 12px rgba(16, 185, 129, 0.2);"><i
+              data-lucide="download"></i> Excel-ге жүктеу</button>
+        </div>
+        <div class="content-card" style="padding:0; overflow:hidden">
+          <table class="user-table">
+            <thead>
+              <tr>
+                <th>Студент</th>
+                <th><i data-lucide="book-open" style="width:14px; vertical-align:middle; margin-right:5px;"></i>
+                  Лекциялар</th>
+                <th><i data-lucide="flask-conical" style="width:14px; vertical-align:middle; margin-right:5px;"></i>
+                  Практикалар</th>
+                <th><i data-lucide="bar-chart-2" style="width:14px; vertical-align:middle; margin-right:5px;"></i> Тест
+                  орташа</th>
+                <th>Әрекет</th>
+              </tr>
+            </thead>
+            <tbody id="stats-list"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PROFILE -->
+      <section id="sec-settings" class="hidden">
+        <div class="profile-grid"
+          style="max-width: 850px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 20px">
+          <div class="content-card" style="padding: 30px">
+            <div style="display:flex; align-items:center; gap:16px; margin-bottom:24px">
+              <div
+                style="width:60px; height:60px; background:linear-gradient(135deg, #581c87, #7E22CE); border-radius:14px; display:flex; align-items:center; justify-content:center; color:white; font-size:1.4rem; font-weight:800">
+                <span id="prof-avatar">?</span>
+              </div>
+              <div>
+                <h3 id="prof-name" style="font-size:1.15rem; font-weight:700; color:#0f172a; margin:0">...</h3>
+                <span
+                  style="font-size:0.75rem; font-weight:700; color:#581c87; text-transform:uppercase; letter-spacing:0.5px">Администратор</span>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:12px">
+              <div
+                style="display:flex; align-items:center; gap:12px; padding:12px; background:#f8fafc; border-radius:12px">
+                <i data-lucide="mail" style="width:18px; color:#64748b"></i>
+                <div style="font-size:0.85rem; color:#1e293b; overflow:hidden; text-overflow:ellipsis" id="prof-email">
+                  ...</div>
+              </div>
+              <div
+                style="display:flex; align-items:center; gap:12px; padding:12px; background:#f8fafc; border-radius:12px">
+                <i data-lucide="shield" style="width:18px; color:#64748b"></i>
+                <div style="font-size:0.85rem; color:#1e293b">Толық рұқсат</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="content-card" style="padding: 30px">
+            <h3 style="margin-bottom:20px; font-size:1.1rem; display:flex; align-items:center; gap:10px">
+              <i data-lucide="lock" style="width:18px"></i> Құпиясөзді ауыстыру
+            </h3>
+            <div class="form-group" style="margin-bottom:12px">
+              <label style="font-size:0.75rem">Жаңа құпиясөз</label>
+              <input type="password" id="new-pass" placeholder="Кемінде 6 символ"
+                style="padding:10px 14px; font-size:0.9rem">
+            </div>
+            <div class="form-group" style="margin-bottom:20px">
+              <label style="font-size:0.75rem">Растау</label>
+              <input type="password" id="confirm-pass" placeholder="Қайталаңыз"
+                style="padding:10px 14px; font-size:0.9rem">
+            </div>
+            <button class="btn-primary" onclick="changePass()" style="width:100%; padding:12px">Сақтау</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="modal-bg" id="modal-lec">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+        <h2 style="margin:0;"><i data-lucide="book-open"></i> Лекция</h2>
+        <button class="btn-close" onclick="closeModals()"><i data-lucide="x"></i></button>
+      </div>
+      <div class="form-group"><label>Тақырыбы</label><input type="text" id="lec-title" placeholder="Лекция тақырыбы">
+      </div>
+
+      <div class="modal-tabs">
+        <button class="tab-btn active" onclick="switchTab(this, 'lec-text-tab')"><i data-lucide="type"></i> Мәтін
+          жазу</button>
+        <button class="tab-btn" onclick="switchTab(this, 'lec-file-tab')"><i data-lucide="file-up"></i> Файл
+          жүктеу</button>
+      </div>
+
+      <div id="lec-text-tab" class="tab-content active">
+        <div class="form-group">
+          <label>Мазмұны</label>
+          <div id="lec-editor" style="height: 250px; background: white; border-radius: 0 0 12px 12px;"></div>
+          <input type="hidden" id="lec-content">
+        </div>
+      </div>
+
+      <div id="lec-file-tab" class="tab-content">
+        <div class="form-group">
+          <label>Файл таңдау (PDF, DOCX, т.б.)</label>
+          <div class="file-upload-wrapper">
+            <input type="file" id="lec-file-input" class="file-upload-input"
+              onchange="updateFileName(this, 'lec-file-name')">
+            <div class="file-upload-label">
+              <i data-lucide="upload-cloud"></i>
+              <span>Файлды осы жерге сүйреңіз немесе таңдаңыз</span>
+            </div>
+            <div id="lec-file-name" class="file-name-display"></div>
+          </div>
+          <button id="btn-convert-lec" class="btn-primary"
+            style="display:none; margin-top:10px; width:100%; background:#10b981; border:none;"
+            onclick="convertWordToText('lec')">
+            <i data-lucide="file-text"></i> Вордты мәтінге айналдыру (редакциялау үшін)
+          </button>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:20px">
+        <button class="btn-primary" onclick="saveLec()">Сақтау</button>
+        <button class="btn-primary" style="background:#64748B" onclick="closeModals()">Жабу</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="modal-prac">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+        <h2 style="margin:0;"><i data-lucide="flask-conical"></i> Практика</h2>
+        <button class="btn-close" onclick="closeModals()"><i data-lucide="x"></i></button>
+      </div>
+      <div class="form-group"><label>Тақырыбы</label><input type="text" id="prac-title" placeholder="Тапсырма тақырыбы">
+      </div>
+
+      <div class="modal-tabs">
+        <button class="tab-btn active" onclick="switchTab(this, 'prac-text-tab')"><i data-lucide="type"></i> Мәтін
+          жазу</button>
+        <button class="tab-btn" onclick="switchTab(this, 'prac-file-tab')"><i data-lucide="file-up"></i> Файл
+          жүктеу</button>
+      </div>
+
+      <div id="prac-text-tab" class="tab-content active">
+        <div class="form-group">
+          <label>Тапсырма шарты</label>
+          <div id="prac-editor" style="height: 250px; background: white; border-radius: 0 0 12px 12px;"></div>
+          <input type="hidden" id="prac-content">
+        </div>
+      </div>
+
+      <div id="prac-file-tab" class="tab-content">
+        <div class="form-group">
+          <label>Файл таңдау (PDF, DOCX, т.б.)</label>
+          <div class="file-upload-wrapper">
+            <input type="file" id="prac-file-input" class="file-upload-input"
+              onchange="updateFileName(this, 'prac-file-name')">
+            <div class="file-upload-label">
+              <i data-lucide="upload-cloud"></i>
+              <span>Файлды осы жерге сүйреңіз немесе таңдаңыз</span>
+            </div>
+            <div id="prac-file-name" class="file-name-display"></div>
+          </div>
+          <button id="btn-convert-prac" class="btn-primary"
+            style="display:none; margin-top:10px; width:100%; background:#10b981; border:none;"
+            onclick="convertWordToText('prac')">
+            <i data-lucide="file-text"></i> Вордты мәтінге айналдыру (редакциялау үшін)
+          </button>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:20px">
+        <button class="btn-primary" onclick="savePrac()">Сақтау</button>
+        <button class="btn-primary" style="background:#64748B" onclick="closeModals()">Жабу</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="modal-test">
+    <div class="modal" style="max-width: 800px; width: 95%;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div style="background: #EEF2FF; color: #4F46E5; padding: 10px; border-radius: 12px;"><i
+              data-lucide="clipboard-list"></i></div>
+          <h2 style="margin:0">Тест жасау</h2>
+        </div>
+        <button class="btn-close" onclick="closeModals()"><i data-lucide="x"></i></button>
+      </div>
+      <div class="form-group" style="margin-bottom:15px">
+        <label
+          style="font-size:0.75rem; color:#94a3b8; text-transform:uppercase; letter-spacing:1px; font-weight:700;">Тест
+          атауы</label>
+        <input type="text" id="test-title" placeholder="Мысалы: 1-лекция бойынша тест"
+          style="font-size:1.2rem; font-weight:700; border:none; border-bottom:2px solid #e2e8f0; border-radius:0; padding:10px 0; background:transparent; transition:border-color 0.3s;"
+          onfocus="this.style.borderColor='#581c87'" onblur="this.style.borderColor='#e2e8f0'">
+      </div>
+
+      <div id="exam-toggle-container"
+        style="display:none; margin-bottom:25px; align-items:center; gap:10px; background:#f8fafc; padding:15px; border-radius:12px; border:1px solid #e2e8f0;">
+        <input type="checkbox" id="test-is-final" style="width:20px; height:20px; cursor:pointer;">
+        <label for="test-is-final" style="margin:0; cursor:pointer; font-weight:700; color:#1e293b;">Бұл қорытынды
+          емтихан ба?</label>
+      </div>
+
+      <div class="tabs"
+        style="display:flex; gap:10px; margin-bottom:20px; border-bottom:1px solid #e2e8f0; padding-bottom:10px">
+        <button class="tab-btn active" onclick="switchTestTab(this, 'tab-manual')"><i data-lucide="edit-3"
+            style="width:16px"></i> Қолмен құрастыру</button>
+        <button class="tab-btn" onclick="switchTestTab(this, 'tab-import')"><i data-lucide="file-text"
+            style="width:16px"></i> Мәтіннен импорттау</button>
+      </div>
+
+      <div id="tab-manual" class="test-tab-content">
+        <div id="test-builder" style="max-height:450px; overflow-y:auto; margin-bottom:25px; padding-right:10px"></div>
+        <button class="btn-primary" onclick="addQuestion()"
+          style="margin-bottom:25px; background:#10B981; width:100%; border:none"><i data-lucide="plus"></i> Жаңа сұрақ
+          қосу</button>
+      </div>
+
+      <div id="tab-import" class="test-tab-content hidden">
+        <div style="background:#f8fafc; padding:15px; border-radius:12px; border:1px solid #e2e8f0; margin-bottom:15px">
+          <p style="margin:0; font-size:0.85rem; color:#64748b; line-height:1.4">
+            <b>Шаблон:</b> Сұрақ мәтіні, сосын A), B), C), D) нұсқалары және "Жауабы: A" (немесе B,C,D) деп жазыңыз.
+            Әр сұрақтың арасын бос жолмен бөліңіз.
+          </p>
+        </div>
+        <textarea id="import-text" placeholder="Мысалы:
+1. Сұрақ мәтіні?
+A) Нұсқа 1
+B) Нұсқа 2
+C) Нұсқа 3
+D) Нұсқа 4
+Жауабы: A"
+          style="height:350px; border-radius:12px; font-family:monospace; font-size:0.9rem; margin-bottom:20px;"></textarea>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center">
+        <button class="btn-primary" onclick="saveTest()">Тестті сақтау</button>
+        <button class="btn-primary" style="background:#64748B" onclick="closeModals()">Жабу</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="modal-user-edit">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+        <h2 style="margin:0;"><i data-lucide="user"></i> Қолданушыны өңдеу</h2>
+        <button class="btn-close" onclick="closeModals()"><i data-lucide="x"></i></button>
+      </div>
+      <input type="hidden" id="edit-user-id">
+      <div class="form-group"><label>Аты-жөні</label><input type="text" id="edit-name"></div>
+      <div class="form-group"><label>Email</label><input type="email" id="edit-email" readonly></div>
+      <div class="form-group"><label>Телефон</label><input type="text" id="edit-phone" oninput="maskPhone(this)"></div>
+      <div class="form-group"><label>Жаңа құпиясөз (өзгерту қажет болса)</label><input type="password"
+          id="edit-password" placeholder="Кемінде 6 символ"></div>
+      <div class="form-group"><label>Рөлі</label><select id="edit-role">
+          <option value="student">student</option>
+          <option value="admin">admin</option>
+        </select></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:20px">
+        <button class="btn-primary" onclick="updateUser()">Жаңарту</button>
+        <button class="btn-primary" style="background:#64748B" onclick="closeModals()">Жабу</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="modal-user-add">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+        <h2 style="margin:0;"><i data-lucide="user-plus"></i> Жаңа қолданушы</h2>
+        <button class="btn-close" onclick="closeModals()"><i data-lucide="x"></i></button>
+      </div>
+      <div class="form-group"><label>Аты-жөні</label><input type="text" id="add-name" placeholder="Аты-жөні"></div>
+      <div class="form-group"><label>Email</label><input type="email" id="add-email" placeholder="email@example.com">
+      </div>
+      <div class="form-group"><label>Телефон</label><input type="text" id="add-phone" placeholder="+7 (___) ___-__-__"
+          oninput="maskPhone(this)"></div>
+      <div class="form-group"><label>Құпиясөз</label><input type="password" id="add-password"
+          placeholder="Кемінде 6 символ"></div>
+      <div class="form-group"><label>Рөлі</label><select id="add-role">
+          <option value="student">student</option>
+          <option value="admin">admin</option>
+        </select></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:20px">
+        <button class="btn-primary" onclick="createUser()">Қосу</button>
+        <button class="btn-primary" style="background:#64748B" onclick="closeModals()">Жабу</button>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="toast-wrap" id="toasts"></div>
+  <div id="loader" class="modal-bg" style="background: rgba(255,255,255,0.5); z-index: 2000;">
+    <div
+      style="width: 50px; height: 50px; border: 5px solid #E2E8F0; border-top-color: #581C87; border-radius: 50%; animation: spin 1s linear infinite;">
+    </div>
+  </div>
+  <style>
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+
+
+  <!-- STUDENT DOSSIER MODAL -->
+  <div class="modal-bg" id="dossier-modal">
+    <div class="modal" style="max-width: 800px; width: 95%;">
+      <div
+        style="display:flex; justify-content:space-between; align-items:start; margin-bottom:25px; padding-bottom:20px; border-bottom:1px solid #e2e8f0;">
+        <div style="display:flex; align-items:center; gap:20px;">
+          <div id="dos-avatar"
+            style="width:60px; height:60px; background:linear-gradient(135deg, #581c87, #7E22CE); color:white; border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:1.5rem; font-weight:800; box-shadow:0 10px 15px -3px rgba(88,28,135,0.25);">
+            ?</div>
+          <div>
+            <h2 id="dos-name" style="margin:0; font-size:1.4rem; font-weight:800; color:#0f172a;">Студент аты</h2>
+            <div id="dos-email" style="font-size:0.9rem; color:#64748b; margin-top:4px;">student@example.com</div>
+          </div>
+        </div>
+        <button class="btn-icon" onclick="closeModals()" style="background:#f1f5f9; border-radius:10px;"><i
+            data-lucide="x"></i></button>
+      </div>
+
+      <div id="dossier-body" style="max-height: 60vh; overflow-y: auto; padding-right:10px;">
+        <!-- Content will be injected here -->
+      </div>
+
+      <div style="margin-top:25px; padding-top:20px; border-top:1px solid #e2e8f0; text-align:right;">
+        <button class="btn-primary" style="background:#64748b; padding:12px 24px;" onclick="closeModals()">Жабу</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRM MODAL -->
+  <div class="modal-bg" id="modal-confirm">
+    <div class="modal" style="max-width: 400px; text-align: center; padding: 40px 30px;">
+      <div
+        style="width: 80px; height: 80px; background: #fff1f2; color: #e11d48; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+        <i data-lucide="alert-triangle" style="width: 40px; height: 40px;"></i>
+      </div>
+      <h2 style="font-size: 1.5rem; margin-bottom: 10px; color: #0f172a;">Сенімдісіз бе?</h2>
+      <p id="confirm-msg" style="color: #64748b; margin-bottom: 30px; line-height: 1.5;">Бұл әрекетті қайтару мүмкін
+        болмауы мүмкін.</p>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+        <button class="btn-primary" style="background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0;"
+          onclick="closeModals()">Бас тарту</button>
+        <button class="btn-primary" style="background: #e11d48;" id="btn-confirm-action">Иә, өшіру</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STUDENT DOSSIER MODAL -->
+  <div class="modal-bg" id="modal-dossier">
+    <div class="modal" style="max-width:600px; width:90%; border-radius:24px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+        <h2 style="margin:0; font-size:1.4rem; font-weight:800; color:#1e293b;"><i data-lucide="user-check"
+            style="vertical-align:middle; margin-right:8px; color:#581c87;"></i> Студент досьесі</h2>
+        <button class="btn-close" onclick="closeModals()"><i data-lucide="x"></i></button>
+      </div>
+
+      <div
+        style="background:linear-gradient(135deg, #f8fafc, #f1f5f9); padding:20px; border-radius:18px; margin-bottom:25px; border:1px solid #e2e8f0; box-shadow:inset 0 2px 4px rgba(0,0,0,0.02);">
+        <h3 id="dossier-name" style="margin:0; font-size:1.2rem; font-weight:800; color:#1e293b;">...</h3>
+        <p id="dossier-email" style="margin:5px 0 0; color:#64748b; font-size:0.95rem; font-weight:500;">...</p>
+      </div>
+
+      <div style="max-height:450px; overflow-y:auto; padding-right:10px;" class="custom-scroll">
+        <div style="margin-bottom:30px;">
+          <h4
+            style="display:flex; align-items:center; gap:10px; color:#581c87; margin-bottom:15px; font-size:1.1rem; font-weight:800; border-bottom:2px solid #faf5ff; padding-bottom:10px;">
+            <i data-lucide="book-open" style="width:20px"></i> Лекциялар
+          </h4>
+          <div id="dossier-lectures" style="display:grid; gap:8px;"></div>
+        </div>
+
+        <div style="margin-bottom:30px;">
+          <h4
+            style="display:flex; align-items:center; gap:10px; color:#7c3aed; margin-bottom:15px; font-size:1.1rem; font-weight:800; border-bottom:2px solid #f5f3ff; padding-bottom:10px;">
+            <i data-lucide="flask-conical" style="width:20px"></i> Практикалар
+          </h4>
+          <div id="dossier-practicals" style="display:grid; gap:8px;"></div>
+        </div>
+
+        <div style="margin-bottom:10px;">
+          <h4
+            style="display:flex; align-items:center; gap:10px; color:#d97706; margin-bottom:15px; font-size:1.1rem; font-weight:800; border-bottom:2px solid #fffbeb; padding-bottom:10px;">
+            <i data-lucide="award" style="width:20px"></i> Тест нәтижелері
+          </h4>
+          <div id="dossier-results" style="display:grid; gap:8px;"></div>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="closeModals()"
+        style="width:100%; margin-top:25px; background:#64748b; border:none; padding:14px; border-radius:14px; font-weight:700;">Жабу</button>
+    </div>
+  </div>
+  <!-- TEST VIEW MODAL -->
+  <div class="modal-bg" id="modal-test-view">
+    <div class="modal" style="max-width:700px; width:95%; border-radius:24px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+        <h2 style="margin:0; font-size:1.4rem; font-weight:800; color:#1e293b;"><i data-lucide="clipboard-check"
+            style="vertical-align:middle; margin-right:8px; color:#581c87;"></i> Тестті көру</h2>
+        <button class="btn-close" onclick="closeModals()"><i data-lucide="x"></i></button>
+      </div>
+
+      <div
+        style="background:#faf5ff; padding:15px 20px; border-radius:14px; margin-bottom:20px; border:1px solid #f3e8ff;">
+        <h3 id="view-test-title" style="margin:0; font-size:1.1rem; font-weight:700; color:#1e293b;">...</h3>
+      </div>
+
+      <div id="view-test-questions" style="max-height:500px; overflow-y:auto; padding-right:10px;"
+        class="custom-scroll">
+        <!-- Questions injected here -->
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 25px;">
+        <button class="btn-primary" onclick="closeModals()"
+          style="background:#64748b; border:none; padding:14px; border-radius:14px; font-weight:700;">Жабу</button>
+        <button class="btn-primary" onclick="editCurrentTest()"
+          style="background:linear-gradient(135deg, #581c87, #4c1d95); border:none; padding:14px; border-radius:14px; font-weight:700; display:flex; align-items:center; justify-content:center; gap:8px;">
+          <i data-lucide="pencil" style="width:18px"></i> Өңдеу
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="assets/js/supabase-config.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.4.21/mammoth.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+  <script src="assets/js/admin.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => { if (window.lucide) lucide.createIcons(); }, 500);
+    });
+
+
+  </script>
+</body>
+
+</html>

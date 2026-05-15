@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Көру | E-Learning</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body {
+      background: #ffffff;
+      display: block;
+      margin: 0;
+      padding: 0;
+      font-family: 'Rubik', sans-serif;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    /* Premium Navbar */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      z-index: 100;
+    }
+
+    /* Beautiful Back Button */
+    .back-btn {
+      text-decoration: none;
+      color: #ffffff;
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.15);
+    }
+
+    .back-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(15, 23, 42, 0.25);
+      background: linear-gradient(135deg, #334155 0%, #1e293b 100%);
+    }
+
+    .back-btn i {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Main Container */
+    .viewer-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 50px 40px 80px;
+      box-sizing: border-box;
+      width: 100%;
+    }
+
+    .viewer-header {
+      margin-bottom: 30px;
+    }
+
+    .viewer-type {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #581c87;
+      background: #faf5ff;
+      padding: 6px 14px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+
+    .viewer-header h1 {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: #0f172a;
+      margin: 0 0 15px 0;
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+      word-wrap: break-word;
+    }
+
+    .viewer-content {
+      line-height: 1.8;
+      color: #334155;
+      font-size: 1.15rem;
+    }
+
+    .viewer-content img {
+      max-width: 100%;
+      border-radius: 12px;
+      margin: 30px 0;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .viewer-content p {
+      margin-bottom: 20px;
+    }
+
+    /* Action buttons below */
+    .viewer-footer {
+      margin-top: 60px;
+      padding-top: 30px;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Mobile Optimization */
+    @media (max-width: 768px) {
+      .top-nav {
+        padding: 10px 15px;
+      }
+
+      .back-btn {
+        padding: 8px 16px;
+        font-size: 0.85rem;
+      }
+
+      .viewer-container {
+        padding: 25px 15px 60px;
+      }
+
+      .viewer-header h1 {
+        font-size: 1.6rem;
+      }
+
+      .viewer-content {
+        font-size: 1rem;
+        line-height: 1.6;
+      }
+
+      .viewer-type {
+        font-size: 0.75rem;
+        padding: 5px 12px;
+        margin-bottom: 12px;
+      }
+
+      .viewer-content p {
+        margin-bottom: 15px;
+        text-align: justify;
+      }
+    }
+
+    /* Test styles overrides */
+    .q-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+
+    .q-text {
+      font-weight: 700;
+      margin-bottom: 16px;
+      font-size: 1.1rem;
+      color: #0f172a;
+    }
+
+    #loader-full {
+      position: fixed;
+      inset: 0;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      transition: 0.3s;
+    }
+
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 5px solid #f3f3f3;
+      border-top: 5px solid #581c87;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="loader-full">
+    <div class="spinner"></div>
+  </div>
+
+  <nav class="top-nav" style="justify-content: space-between;">
+    <a href="index.html" class="back-btn">
+      <i data-lucide="arrow-left" style="width: 18px; height: 18px;"></i>
+      Платформаға өту
+    </a>
+    <div id="admin-actions"></div>
+  </nav>
+
+  <div class="viewer-container">
+    <div id="content-area" class="hidden">
+      <div class="viewer-header">
+        <div id="v-type" class="viewer-type">Лекция</div>
+        <h1 id="v-title">Жүктелуде...</h1>
+      </div>
+
+      <div id="v-content" class="viewer-content"></div>
+
+      <div id="v-file-area"></div>
+
+      <div class="viewer-footer">
+        <span style="color: #94a3b8; font-size: 0.9rem;">E-Learning Platform</span>
+      </div>
+    </div>
+
+    <div id="error-area" class="hidden" style="text-align: center; margin-top: 100px;">
+      <i data-lucide="alert-circle" style="width: 64px; height: 64px; color: #ef4444; margin-bottom: 20px;"></i>
+      <h2 id="err-msg">Ақпарат табылмады</h2>
+      <a href="index.html" class="btn-primary" style="margin-top: 20px; text-decoration: none;">Басты бетке қайту</a>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/supabase-config.js"></script>
+  <script src="assets/js/viewer.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+
+</html>

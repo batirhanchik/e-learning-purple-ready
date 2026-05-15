@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог | E-Learning</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body {
+      background: #F8FAFC;
+      font-family: 'Rubik', sans-serif;
+      display: block !important; /* Fix flex conflict from dashboard.css */
+    }
+
+    .catalog-header {
+      background: linear-gradient(135deg, #581C87 0%, #3B0764 100%);
+      padding: 80px 24px;
+      text-align: center;
+      color: white;
+      margin-bottom: 50px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .catalog-header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 10% 20%, rgba(255,255,255,0.1), transparent 40%),
+                  radial-gradient(circle at 90% 80%, rgba(255,255,255,0.1), transparent 40%);
+    }
+
+    .catalog-header h1 {
+      font-size: 3rem;
+      font-weight: 900;
+      margin-bottom: 15px;
+      letter-spacing: -1px;
+    }
+
+    .catalog-header p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .section-nav {
+      position: sticky;
+      top: 20px;
+      background: white;
+      padding: 10px;
+      border-radius: 16px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: -35px;
+      z-index: 100;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+      border: 1px solid #E2E8F0;
+    }
+
+    .nav-pill {
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #64748B;
+      text-decoration: none;
+      transition: 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-pill:hover {
+      background: #F1F5F9;
+      color: #1E293B;
+    }
+
+    .nav-pill.active {
+      background: #581C87;
+      color: white;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    .cat-section {
+      margin-top: 60px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 30px;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #0F172A;
+    }
+
+    .section-title i {
+      padding: 12px;
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+    }
+
+    .back-to-login {
+      position: absolute;
+      top: 30px;
+      left: 40px;
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0.8;
+      transition: 0.2s;
+      z-index: 10;
+    }
+
+    .back-to-login:hover {
+      opacity: 1;
+      transform: translateX(-5px);
+    }
+
+    .empty-msg {
+      text-align: center;
+      padding: 60px;
+      background: white;
+      border-radius: 24px;
+      border: 2px dashed #E2E8F0;
+      color: #94A3B8;
+    }
+
+    @media (max-width: 768px) {
+      .catalog-header h1 { font-size: 2.2rem; }
+      .section-nav { 
+        width: 90%; 
+        overflow-x: auto; 
+        justify-content: flex-start;
+        padding: 8px;
+      }
+      .nav-pill { padding: 8px 14px; white-space: nowrap; }
+      .back-to-login { top: 20px; left: 20px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="catalog-header">
+    <a href="index.html" class="back-to-login">
+      <i data-lucide="arrow-left"></i> Кіру бетіне қайту
+    </a>
+    <h1>Материалдар каталогы</h1>
+    <p>Платформадағы барлық оқу материалдарымен осы жерден таныса аласыз</p>
+  </div>
+
+  <div class="section-nav">
+    <a href="#lectures" class="nav-pill active"><i data-lucide="book-open"></i> Лекциялар</a>
+    <a href="#practicals" class="nav-pill"><i data-lucide="flask-conical"></i> Практика</a>
+    <a href="#tests" class="nav-pill"><i data-lucide="clipboard-list"></i> Тесттер</a>
+    <a href="#exams" class="nav-pill"><i data-lucide="award"></i> Емтихандар</a>
+  </div>
+
+  <div class="container">
+    <!-- LECTURES -->
+    <section class="cat-section" id="lectures">
+      <div class="section-title">
+        <i data-lucide="book-open" style="color: #581C87;"></i>
+        <h2>Лекциялар</h2>
+      </div>
+      <div id="lec-grid" class="content-grid">
+        <div class="empty-msg">Жүктелуде...</div>
+      </div>
+    </section>
+
+    <!-- PRACTICALS -->
+    <section class="cat-section" id="practicals">
+      <div class="section-title">
+        <i data-lucide="flask-conical" style="color: #8B5CF6;"></i>
+        <h2>Практикалық жұмыстар</h2>
+      </div>
+      <div id="prac-grid" class="content-grid">
+        <div class="empty-msg">Жүктелуде...</div>
+      </div>
+    </section>
+
+    <!-- TESTS -->
+    <section class="cat-section" id="tests">
+      <div class="section-title">
+        <i data-lucide="clipboard-list" style="color: #F59E0B;"></i>
+        <h2>Тесттер</h2>
+      </div>
+      <div id="test-grid" class="content-grid">
+        <div class="empty-msg">Жүктелуде...</div>
+      </div>
+    </section>
+
+    <!-- EXAMS -->
+    <section class="cat-section" id="exams">
+      <div class="section-title">
+        <i data-lucide="award" style="color: #EF4444;"></i>
+        <h2>Қорытынды емтихандар</h2>
+      </div>
+      <div id="exam-grid" class="content-grid">
+        <div class="empty-msg">Жүктелуде...</div>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/supabase-config.js"></script>
+  <script>
+    async function loadCatalog() {
+      const [lecs, pracs, allTests] = await Promise.all([
+        sb.from('lectures').select('*').order('created_at', { ascending: true }),
+        sb.from('practicals').select('*').order('created_at', { ascending: true }),
+        sb.from('tests').select('*').order('created_at', { ascending: true })
+      ]);
+
+      renderList('lec-grid', lecs.data, 'lecture', 'book-open');
+      renderList('prac-grid', pracs.data, 'practical', 'flask-conical');
+      
+      const tests = (allTests.data || []).filter(t => !t.is_final);
+      const exams = (allTests.data || []).filter(t => t.is_final === true);
+      
+      renderList('test-grid', tests, 'test', 'clipboard-list');
+      renderList('exam-grid', exams, 'test', 'award');
+      
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderList(containerId, data, type, icon) {
+      const container = document.getElementById(containerId);
+      if (!data || data.length === 0) {
+        container.innerHTML = `<div class="empty-msg"><i data-lucide="info"></i> Әзірге материалдар қосылмаған</div>`;
+        return;
+      }
+
+      container.innerHTML = data.map(item => `
+        <div class="content-card" style="cursor: default;">
+          <div style="display:flex; justify-content:space-between; align-items:start">
+            <div class="card-icon"><i data-lucide="${icon}"></i></div>
+            <span style="font-size: 0.7rem; color: #94A3B8; font-weight: 700; text-transform: uppercase;">${type === 'lecture' ? 'Лекция' : (type === 'practical' ? 'Практика' : 'Тест')}</span>
+          </div>
+          <div class="card-info">
+            <h3>${item.title}</h3>
+            <p>${item.content ? (item.content.substring(0, 100).replace(/<[^>]*>/g, '') + '...') : 'Мазмұны жабық'}</p>
+          </div>
+          <div style="margin-top: auto; padding-top: 15px;">
+             <a href="viewer.html?type=${type}&id=${item.id}" target="_blank" class="btn-read" style="text-decoration:none; display:flex; justify-content:center; gap:8px;">
+               <i data-lucide="external-link"></i> Көру
+             </a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Scroll spy for navigation
+    window.addEventListener('scroll', () => {
+      const sections = document.querySelectorAll('section');
+      const navPills = document.querySelectorAll('.nav-pill');
+      
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        if (pageYOffset >= sectionTop - 150) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navPills.forEach(pill => {
+        pill.classList.remove('active');
+        if (pill.getAttribute('href').includes(current)) {
+          pill.classList.add('active');
+        }
+      });
+    });
+
+    document.addEventListener('DOMContentLoaded', loadCatalog);
+  </script>
+</body>
+
+</html>

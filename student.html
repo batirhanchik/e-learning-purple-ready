@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Студент | E-Learning</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <div class="s-logo"><i data-lucide="graduation-cap"></i></div>
+      <h2>E-Learning</h2>
+    </div>
+    <div
+      style="padding: 0 28px 20px; font-size: 0.8rem; color: #94A3B8; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;"
+      id="s-user-name">Студент</div>
+    <nav class="s-nav">
+      <div class="nav-item">
+        <button class="nav-btn active" onclick="go('home',this)"><i data-lucide="layout-dashboard"></i>Басты
+          бет</button>
+      </div>
+      <div class="nav-item">
+        <button class="nav-btn" onclick="go('lectures',this)"><i data-lucide="book-open"></i>Лекциялар</button>
+      </div>
+      <div class="nav-item">
+        <button class="nav-btn" onclick="go('practicals',this)"><i data-lucide="flask-conical"></i>Практика</button>
+      </div>
+      <div class="nav-item">
+        <button class="nav-btn" onclick="go('tests',this)"><i data-lucide="clipboard-list"></i>Тесттер</button>
+      </div>
+      <div class="nav-item">
+        <button class="nav-btn" onclick="go('exams',this)"><i data-lucide="award"></i>Қорытынды емтихан</button>
+      </div>
+      <div class="nav-item">
+        <button class="nav-btn" onclick="go('results',this)"><i data-lucide="bar-chart-3"></i>Менің нәтижелерім</button>
+      </div>
+      <div class="nav-item">
+        <button class="nav-btn" onclick="go('certificates',this)"><i data-lucide="award"></i>Сертификат</button>
+      </div>
+      <div class="nav-item">
+        <button class="nav-btn" onclick="go('settings',this)"><i data-lucide="user"></i>Профиль</button>
+      </div>
+      <button class="nav-btn logout-btn" onclick="doLogout()"><i data-lucide="log-out"></i>Шығу</button>
+    </nav>
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="tb-left">
+        <button class="burger" style="display:none" onclick="toggleSidebar()"><i data-lucide="menu"></i></button>
+        <h1 id="page-title">Басты бет</h1>
+      </div>
+      <div class="tb-right">
+        <span class="tb-user" id="tb-user-name">Студент</span>
+        <div class="avatar" id="avatar-letter">S</div>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- HOME -->
+      <section id="sec-home">
+        <div class="stats">
+          <div class="stat-card">
+            <div class="st-icon lec"><i data-lucide="book-open"></i></div>
+            <div class="st-val" id="st-lec">0</div>
+            <div class="st-lbl">Лекциялар</div>
+          </div>
+          <div class="stat-card">
+            <div class="st-icon prac"><i data-lucide="flask-conical"></i></div>
+            <div class="st-val" id="st-prac">0</div>
+            <div class="st-lbl">Практика</div>
+          </div>
+          <div class="stat-card">
+            <div class="st-icon test"><i data-lucide="clipboard-list"></i></div>
+            <div class="st-val" id="st-test">0</div>
+            <div class="st-lbl">Тесттер</div>
+          </div>
+          <div class="stat-card">
+            <div class="st-icon avg"><i data-lucide="trophy"></i></div>
+            <div class="st-val" id="st-avg">0%</div>
+            <div class="st-lbl">Орташа балл</div>
+          </div>
+        </div>
+        <div class="content-grid" style="grid-template-columns: 1fr 1fr; align-items: start;">
+          <div class="card welcome-card" style="height: 100%;">
+            <div
+              style="background: linear-gradient(135deg, #7E22CE, #581c87); color: white; padding: 20px; border-radius: 12px; display: flex; align-items: center; justify-content: space-between;">
+              <div>
+                <div
+                  style="font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; opacity: 0.9;">
+                  Сіздің ұпайыңыз</div>
+                <div style="font-size: 2.5rem; font-weight: 800; display: flex; align-items: center; gap: 8px;">
+                  <span id="my-xp">0</span> <span style="font-size: 1.2rem; color: #e9d5ff;">XP</span>
+                </div>
+              </div>
+              <i data-lucide="award" style="width: 48px; height: 48px; opacity: 0.8;"></i>
+            </div>
+
+            <div style="margin-top:20px;">
+              <h3
+                style="font-size: 1.1rem; margin-bottom: 15px; color: #1e293b; display: flex; align-items: center; gap: 8px;">
+                <i data-lucide="bell"></i> Жаһандық Хабарламалар</h3>
+              <div id="notifications-container">
+                <div style="text-align:center; padding:15px; color:#64748b; font-size:0.9rem">Жаңа хабарлама жоқ</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="height: 100%; padding: 0; overflow: hidden;">
+            <div
+              style="background: #f8fafc; padding: 20px; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; gap: 10px;">
+              <i data-lucide="trophy" style="color: #eab308;"></i>
+              <h3 style="margin: 0; font-size: 1.1rem;">Топ-Студенттер</h3>
+            </div>
+            <div id="leaderboard-list" style="padding: 10px 20px;">
+              <div style="text-align:center; padding: 20px; color:#64748b;">Жүктелуде...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LECTURES -->
+      <section id="sec-lectures" class="hidden">
+        <div id="lec-list" class="content-grid"></div>
+        <div id="lec-view" class="hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px">
+            <button class="btn-read" style="width:auto; background:#f1f5f9" onclick="showLecList()"><i
+                data-lucide="arrow-left"></i> Тізімге қайту</button>
+            <div id="lec-top-actions"></div>
+          </div>
+          <div class="card">
+            <h2 id="view-lec-title"></h2>
+            <div id="view-lec-content" style="margin-top:20px; line-height:1.6"></div>
+            <div id="view-lec-link" style="margin-top:20px"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRACTICALS -->
+      <section id="sec-practicals" class="hidden">
+        <div id="prac-list" class="content-grid"></div>
+        <div id="prac-view" class="hidden">
+          <button class="btn-primary" onclick="showPracList()" style="margin-bottom:20px"><i
+              data-lucide="arrow-left"></i> Тізімге қайту</button>
+          <div class="card">
+            <h2 id="view-prac-title"></h2>
+            <div id="view-prac-content" style="margin-top:20px; line-height:1.6"></div>
+            <div id="view-prac-link" style="margin-top:20px"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TESTS -->
+      <section id="sec-tests" class="hidden">
+        <div id="test-list" class="content-grid"></div>
+        <div id="test-run" class="hidden">
+          <button class="btn-primary" onclick="showTestList()" style="margin-bottom:20px"><i
+              data-lucide="arrow-left"></i> Шығу</button>
+          <div id="test-content"></div>
+          <button class="btn-primary" id="btn-submit-test" style="margin-top:20px" onclick="submitTest()">Тестті
+            аяқтау</button>
+        </div>
+        <div id="test-result" class="hidden card" style="text-align:center">
+          <h2 id="res-title">Нәтиже</h2>
+          <div style="font-size:4rem; font-weight:900; color:#581C87; margin:20px 0" id="res-score">0%</div>
+          <p id="res-msg"></p>
+          <button class="btn-primary" style="margin-top:20px" onclick="showTestList()">Жабу</button>
+        </div>
+      </section>
+
+      <!-- EXAMS -->
+      <section id="sec-exams" class="hidden">
+        <div id="exam-list" class="content-grid"></div>
+        <div id="exam-run" class="hidden">
+          <button class="btn-primary" onclick="showExamList()" style="margin-bottom:20px"><i data-lucide="arrow-left"></i> Шығу</button>
+          <div id="exam-content"></div>
+          <button class="btn-primary" id="btn-submit-exam" style="margin-top:20px" onclick="submitExam()">Емтиханды аяқтау</button>
+        </div>
+        <div id="exam-result" class="hidden card" style="text-align:center">
+          <h2 id="exam-res-title">Нәтиже</h2>
+          <div style="font-size:4rem; font-weight:900; color:#581C87; margin:20px 0" id="exam-res-score">0%</div>
+          <p id="exam-res-msg"></p>
+          <button class="btn-primary" style="margin-top:20px" onclick="showExamList()">Жабу</button>
+        </div>
+      </section>
+
+      <!-- RESULTS -->
+      <section id="sec-results" class="hidden">
+        <div class="content-card" style="padding:0; overflow:hidden;">
+          <table class="user-table" style="margin:0">
+            <thead>
+              <tr>
+                <th>Тест</th>
+                <th>Балл</th>
+                <th>Күні</th>
+              </tr>
+            </thead>
+            <tbody id="results-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- CERTIFICATES -->
+      <section id="sec-certificates" class="hidden">
+        <div id="cert-status" style="margin-top:0;"></div>
+      </section>
+
+      <!-- PROFILE -->
+      <section id="sec-settings" class="hidden">
+        <div class="profile-grid"
+          style="max-width: 850px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 20px">
+          <!-- User Details Card -->
+          <div class="content-card" style="padding: 30px">
+            <div style="display:flex; align-items:center; gap:16px; margin-bottom:24px">
+              <div
+                style="width:60px; height:60px; background:linear-gradient(135deg, #581c87, #7E22CE); border-radius:14px; display:flex; align-items:center; justify-content:center; color:white; font-size:1.4rem; font-weight:800">
+                <span id="prof-avatar">?</span>
+              </div>
+              <div>
+                <h3 id="prof-name" style="font-size:1.15rem; font-weight:700; color:#0f172a; margin:0">...</h3>
+                <span
+                  style="font-size:0.75rem; font-weight:700; color:#581c87; text-transform:uppercase; letter-spacing:0.5px">Студент</span>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:12px">
+              <div
+                style="display:flex; align-items:center; gap:12px; padding:12px; background:#f8fafc; border-radius:12px">
+                <i data-lucide="mail" style="width:18px; color:#64748b"></i>
+                <div style="font-size:0.85rem; color:#1e293b; overflow:hidden; text-overflow:ellipsis" id="prof-email">
+                  ...</div>
+              </div>
+              <div
+                style="display:flex; align-items:center; gap:12px; padding:12px; background:#f8fafc; border-radius:12px">
+                <i data-lucide="phone" style="width:18px; color:#64748b"></i>
+                <div style="font-size:0.85rem; color:#1e293b" id="prof-phone">Көрсетілмеген</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Security Card -->
+          <div class="content-card" style="padding: 30px">
+            <h3 style="margin-bottom:20px; font-size:1.1rem; display:flex; align-items:center; gap:10px">
+              <i data-lucide="lock" style="width:18px"></i> Құпиясөзді ауыстыру
+            </h3>
+            <div class="form-group" style="margin-bottom:12px">
+              <label style="font-size:0.75rem">Жаңа құпиясөз</label>
+              <input type="password" id="new-pass" placeholder="Кемінде 6 символ"
+                style="padding:10px 14px; font-size:0.9rem">
+            </div>
+            <div class="form-group" style="margin-bottom:20px">
+              <label style="font-size:0.75rem">Растау</label>
+              <input type="password" id="confirm-pass" placeholder="Қайталаңыз"
+                style="padding:10px 14px; font-size:0.9rem">
+            </div>
+            <button class="btn-primary" onclick="changePass()" style="width:100%; padding:12px">Сақтау</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast-wrap" id="toasts"></div>
+  <div id="loader" class="modal-bg" style="background: rgba(255,255,255,0.5); z-index: 2000;">
+    <div
+      style="width: 50px; height: 50px; border: 5px solid #E2E8F0; border-top-color: #581C87; border-radius: 50%; animation: spin 1s linear infinite;">
+    </div>
+  </div>
+  <style>
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+
+  <!-- CONFIRM MODAL -->
+  <div class="modal-bg" id="modal-confirm">
+    <div class="modal" style="max-width: 400px; text-align: center; padding: 40px 30px;">
+      <div style="width: 80px; height: 80px; background: #fff1f2; color: #e11d48; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+        <i data-lucide="alert-triangle" style="width: 40px; height: 40px;"></i>
+      </div>
+      <h2 style="font-size: 1.5rem; margin-bottom: 10px; color: #0f172a;">Сенімдісіз бе?</h2>
+      <p id="confirm-msg" style="color: #64748b; margin-bottom: 30px; line-height: 1.5;">Бұл әрекетті қайтару мүмкін болмауы мүмкін.</p>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+        <button class="btn-primary" style="background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0;" onclick="closeModals()">Бас тарту</button>
+        <button class="btn-primary" style="background: #e11d48;" id="btn-confirm-action">Иә, растаймын</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/supabase-config.js"></script>
+  <script src="assets/js/student.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => { if (window.lucide) lucide.createIcons(); }, 500);
+    });
+  </script>
+</body>
+
+</html>

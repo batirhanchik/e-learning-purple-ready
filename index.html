@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="description" content="E-Learning - Web платформада электронды оқыту. Лекциялар, практикалар және тесттер.">
+  <title>Кіру | E-Learning Платформа</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+  <div class="auth-card">
+    <div class="logo">
+      <div class="logo-icon"><i data-lucide="graduation-cap" style="width:26px;height:26px"></i></div>
+      <h1>E-Learning</h1>
+      <p>Web платформада электронды оқыту</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" id="tab-login" onclick="switchTab('login')">
+        <i data-lucide="log-in" style="width:16px;height:16px"></i> Кіру
+      </button>
+      <button class="tab" id="tab-register" onclick="switchTab('register')">
+        <i data-lucide="user-plus" style="width:16px;height:16px"></i> Тіркелу
+      </button>
+    </div>
+
+    <div id="msg-err" class="msg-box msg-err"><i data-lucide="alert-circle"></i><span id="err-text"></span></div>
+    <div id="msg-ok" class="msg-box msg-ok"><i data-lucide="check-circle"></i><span id="ok-text"></span></div>
+
+    <!-- LOGIN -->
+    <form id="login-form" onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label><i data-lucide="mail"></i> Email</label>
+        <input type="email" id="l-email" placeholder="email@example.com" required>
+      </div>
+      <div class="form-group">
+        <label><i data-lucide="lock"></i> Құпиясөз</label>
+        <input type="password" id="l-pass" placeholder="••••••••" required>
+        <button type="button" class="toggle-pw" onclick="togglePw('l-pass',this)"><i data-lucide="eye"
+            style="width:18px;height:18px"></i></button>
+      </div>
+      <button type="submit" class="btn-submit"><i data-lucide="arrow-right" style="width:18px;height:18px"></i>
+        Кіру</button>
+    </form>
+
+    <!-- REGISTER -->
+    <form id="register-form" style="display:none" onsubmit="handleRegister(event)">
+      <div class="form-group">
+        <label><i data-lucide="user"></i> Аты-жөні</label>
+        <input type="text" id="r-name" placeholder="Толық аты-жөніңіз" required>
+      </div>
+      <div class="form-group">
+        <label><i data-lucide="mail"></i> Email</label>
+        <input type="email" id="r-email" placeholder="email@example.com" required>
+      </div>
+      <div class="form-group">
+        <label><i data-lucide="phone"></i> Телефон</label>
+        <input type="tel" id="r-phone" placeholder="+7 (___) ___-__-__" oninput="maskPhone(this)" required>
+      </div>
+      <div class="form-group">
+        <label><i data-lucide="lock"></i> Құпиясөз</label>
+        <input type="password" id="r-pass" placeholder="Кемінде 6 символ" required minlength="6">
+        <button type="button" class="toggle-pw" onclick="togglePw('r-pass',this)"><i data-lucide="eye"
+            style="width:18px;height:18px"></i></button>
+      </div>
+      <button type="submit" class="btn-submit"><i data-lucide="user-plus" style="width:18px;height:18px"></i>
+        Тіркелу</button>
+    </form>
+
+
+  </div>
+
+  <div class="loader" id="loader">
+    <div class="spinner"></div>
+  </div>
+  <div class="toast-wrap" id="toasts"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/supabase-config.js"></script>
+  <script src="assets/js/auth.js"></script>
+</body>
+
+</html>
